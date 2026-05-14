@@ -1,0 +1,46 @@
+start_date,end_date,event_name,impact_score,category,description,market_sentiment
+2008-09-15,2009-03-31,Global Financial Crisis (Lehman Brothers),-3,Global Financial,Lehman Brothers collapse triggered global recession; Indian markets fell ~60% from peak; FII outflows massive,Extreme Fear
+2009-04-01,2009-12-31,Post-GFC Recovery Rally,+2,Recovery,Markets rebounded strongly; stimulus measures globally; Indian GDP growth resumed,Optimistic
+2010-04-01,2010-06-30,European Debt Crisis (Greece),-1,Global Financial,Greek debt crisis created uncertainty; limited direct India impact but FII flows affected,Cautious
+2011-08-01,2011-12-31,US Credit Rating Downgrade + Eurozone Crisis,-2,Global Financial,S&P downgraded US debt; Eurozone crisis deepened; Indian rupee weakened significantly,Fearful
+2012-09-01,2012-12-31,FDI Reforms in India,+1,Policy,Government opened retail and aviation sectors to FDI; positive sentiment for reforms,Mildly Positive
+2013-05-22,2013-09-30,Taper Tantrum,-2,Global Financial,Fed signaled QE tapering; massive EM selloff; Rupee crashed to 68.85 against USD; FII outflows,Panic
+2014-05-16,2014-12-31,Modi Government Elected (BJP Majority),+3,Political,Historic majority for BJP; massive optimism about economic reforms and development; Sensex hit new highs,Euphoria
+2015-08-11,2015-09-30,China Yuan Devaluation + Stock Crash,-2,Global Financial,China devalued yuan; Chinese stock market crashed; global contagion fear; Indian markets fell ~10%,Fearful
+2016-01-01,2016-02-29,Global Growth Fears + Oil Crash,-1,Global Financial,Crude oil below $30; China slowdown fears; global equity selloff,Cautious
+2016-11-08,2017-03-31,Demonetization,-2,Policy,PM Modi banned ₹500 and ₹1000 notes overnight; massive economic disruption; GDP growth hit; cash crunch across India,Shock/Fear
+2017-07-01,2017-09-30,GST Implementation,-1,Policy,India's biggest tax reform; initial disruption to businesses and supply chains; medium-term positive but short-term pain,Uncertain
+2017-10-01,2017-12-31,PSU Bank Recapitalization,+1,Policy,Government announced ₹2.11 lakh crore recapitalization plan for PSU banks; banking stocks rallied,Relieved
+2018-01-29,2018-03-31,LTCG Tax + PNB Fraud Scam,-2,Policy,Budget reintroduced LTCG tax; PNB ₹13000 crore fraud by Nirav Modi shook banking sector confidence,Negative
+2018-09-01,2018-12-31,IL&FS Crisis + NBFC Liquidity Crunch,-3,Domestic Financial,IL&FS defaulted on payments; triggered massive NBFC liquidity crisis; DHFL Yes Bank etc. came under stress; credit freeze,Panic
+2019-07-05,2019-09-30,Budget Super-Rich Tax + FPI Surcharge,-2,Policy,Budget proposed surcharge on FPIs; massive FII selling; markets corrected sharply before government rolled back,Negative
+2019-09-20,2019-10-31,Corporate Tax Cut,+2,Policy,Government slashed corporate tax from 30% to 22%; biggest single-day rally in a decade; Sensex jumped 1921 points,Euphoria
+2020-01-30,2020-03-23,COVID-19 Pandemic First Wave,-3,Pandemic,India's first COVID case Jan 30; WHO declared pandemic Mar 11; nationwide lockdown Mar 25; Nifty crashed from 12400 to 7511; circuit breakers hit multiple times,Extreme Panic
+2020-03-24,2020-06-30,COVID Lockdown Phase,-3,Pandemic,Complete national lockdown; economic activity near zero; GDP contracted -23.9% in Q1; all IPO activity halted,Fear/Depression
+2020-07-01,2020-11-30,Unlock Phase Recovery,+1,Recovery,Phased unlocking; markets started recovering; liquidity driven rally began; retail investor participation surged,Cautious Optimism
+2020-11-09,2021-02-28,Vaccine Announcement Rally,+3,Pandemic Recovery,Pfizer vaccine results Nov 9; global markets rallied; India vaccine rollout optimism; FII inflows resumed strongly; IPO market reopened with big listings,Euphoria
+2021-01-27,2021-02-28,GameStop/Reddit Retail Investor Wave,+1,Global Sentiment,Retail investor participation globally surged; Indian retail demat accounts crossed 8 crore; new investor enthusiasm for IPOs,FOMO/Excitement
+2021-03-01,2021-04-30,COVID Second Wave India,-2,Pandemic,Devastating second wave; daily cases crossed 4 lakh; oxygen crisis; healthcare system overwhelmed; markets corrected ~10%,Fear/Grief
+2021-05-01,2021-10-18,Post-Second Wave Bull Run,+3,Recovery,Markets hit all-time highs; massive IPO pipeline; Zomato Nykaa Paytm IPOs created unprecedented retail interest; Nifty crossed 18000,Euphoria/FOMO
+2021-10-19,2021-12-31,Paytm IPO Disaster + China Tech Crackdown,-1,Market Correction,Paytm listed at 27% discount; biggest IPO flop dampened sentiment; China tech crackdown raised concerns about tech valuations globally,Disillusionment
+2022-01-01,2022-02-23,Pre-Budget + Interest Rate Fears,-1,Policy,Markets nervous about rate hikes globally; budget expectations; semiconductor shortage affecting economy,Nervous
+2022-02-24,2022-04-30,Russia-Ukraine War,-2,Geopolitical,Russia invaded Ukraine; crude oil spiked above $125; India dependent on Russian oil but also affected by global supply chain disruption; FII selling intensified,Fearful
+2022-05-01,2022-06-30,Global Rate Hikes + Inflation Surge,-2,Global Financial,Fed raised rates aggressively; inflation at multi-decade highs globally; Indian CPI above 7%; RBI also hiked rates; LIC IPO flopped,Bearish
+2022-07-01,2022-12-31,Adani-Hindenburg Short Selling Period,-1,Domestic,Adani Group stocks rallied then started showing cracks; market concentration risk concerns; but overall market resilient,Mixed
+2023-01-24,2023-03-31,Hindenburg Report on Adani,-2,Domestic Financial,Hindenburg Research published damning report on Adani Group; Adani stocks crashed 50-85%; ₹10 lakh crore market cap wiped; shook confidence in Indian corporate governance,Shock/Fear
+2023-04-01,2023-06-30,Post-Adani Recovery,+1,Recovery,Markets recovered; RBI kept rates stable; earnings growth remained strong; FII flows resumed,Cautious Recovery
+2023-10-07,2024-01-31,Israel-Hamas War,-1,Geopolitical,Hamas attack on Israel Oct 7; Middle East tensions escalated; crude oil fears; Houthi attacks on Red Sea shipping affected trade; Indian market resilient but cautious,Anxious
+2024-01-01,2024-05-31,AI/Tech Rally + Election Uncertainty,+1,Mixed,Global AI boom (NVIDIA etc.) lifted tech sentiment; but Indian election uncertainty created hedging; markets rangebound,Hopeful but Hedging
+2024-06-04,2024-06-30,India Election Results Shock,-2,Political,BJP lost majority on its own; markets crashed 6% on results day (biggest single-day fall in 4 years); Nifty fell 1400 points; NDA coalition government formed; partial recovery,Shock then Relief
+2024-07-01,2024-09-30,Post-Election Coalition Stability,+1,Political,Coalition government proved stable; budget maintained reform trajectory; markets resumed uptrend; massive IPO pipeline,Gradually Positive
+2024-10-01,2024-12-31,FII Selling + China Stimulus Rotation,-2,Global Financial,China announced massive stimulus; FIIs rotated capital from India to China; record FII selling ₹1.14 lakh crore in Oct; Indian markets corrected 10%+,Fearful
+2025-01-01,2025-03-31,US Trade War Fears + Trump Tariffs,-1,Geopolitical,Trump tariff threats created global uncertainty; USD strengthened; EM currencies under pressure; Indian export sectors affected,Cautious
+2025-02-01,2025-02-28,India Budget 2025,+1,Policy,Budget focused on middle class tax relief and infrastructure spending; positive for consumption and capex themes,Mildly Positive
+2016-06-23,2016-07-31,Brexit Vote,-1,Global Political,UK voted to leave EU; global markets volatile for weeks; Indian market resilient but FII flows disrupted briefly,Surprised/Cautious
+2019-02-14,2019-03-31,Pulwama-Balakot India-Pakistan Tensions,-1,Geopolitical,Pulwama terror attack; India's Balakot airstrike; Pakistani retaliation; brief war fears; markets dipped then recovered on de-escalation,Nationalistic/Tense
+2019-08-05,2019-09-30,Article 370 Abrogation + Kashmir,-1,Political,Revocation of J&K special status; Pakistan tensions; international attention; markets reacted mildly negatively,Divided
+2020-06-15,2020-07-31,India-China Galwan Valley Clash,-1,Geopolitical,20 Indian soldiers killed in Ladakh clash with China; bilateral tensions escalated; Chinese app bans; defense stocks rallied; broader market dipped briefly,Patriotic Anger
+2021-11-26,2022-01-31,Omicron Variant Fear,-1,Pandemic,New COVID variant created fresh lockdown fears; travel restrictions reimposed globally; markets corrected ~5%,Nervous
+2023-07-01,2023-09-30,Monsoon Deficit + Rural Stress,-1,Domestic,Weak monsoon threatened agriculture; food inflation spiked; tomato prices hit ₹200/kg; rural consumption concern,Worried
+2024-04-01,2024-05-31,General Election Campaigning Period,+1,Political,Markets historically rally during election campaign; expectations of BJP victory (continuity premium); small-mid caps rallied,Hopeful
+2025-04-01,2025-06-30,Global AI Boom Continues,+1,Technology,AI theme continued to drive tech sector globally; Indian IT companies pivoted to AI services; positive for tech IPOs,Optimistic

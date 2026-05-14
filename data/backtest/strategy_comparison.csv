@@ -1,0 +1,6 @@
+strategy,trades,win_rate,avg_return,total_pnl,final_capital,total_return
+all_ipos,91,18.7,18.11,247212.0,347212.0,247.21
+model_strong,0,0.0,0.0,0.0,100000.0,0.0
+model_moderate,0,0.0,0.0,0.0,100000.0,0.0
+gmp_positive,0,0.0,0.0,0.0,100000.0,0.0
+high_subscription,0,0.0,0.0,0.0,100000.0,0.0
