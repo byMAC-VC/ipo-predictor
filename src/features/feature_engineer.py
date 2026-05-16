@@ -320,6 +320,87 @@ def build_peer_comparison_features(df):
     return features
 
 
+def build_dimensionless_features(df):
+    """
+    Build non-dimensional / normalized features for scale-invariant prediction.
+    These ratios make the model robust across different price ranges and market conditions.
+    """
+    features = df.copy()
+
+    # 1. GMP-to-Price Ratio (price-normalized premium signal)
+    if 'gmp_rupees' in features.columns and 'issue_price' in features.columns:
+        features['gmp_to_price_ratio'] = (
+            features['gmp_rupees'] / features['issue_price'].replace(0, np.nan)
+        ).round(4)
+
+    # 2. Subscription Imbalance (demand skew coefficient)
+    if all(c in features.columns for c in ['qib_subscription_x', 'retail_subscription_x', 'total_subscription_x']):
+        features['subscription_imbalance'] = (
+            (features['qib_subscription_x'].fillna(0) - features['retail_subscription_x'].fillna(0)) /
+            features['total_subscription_x'].replace(0, np.nan)
+        ).round(4)
+
+    # 3. Institutional Confidence Ratio (smart money signal)
+    if 'qib_subscription_x' in features.columns and 'hni_subscription_x' in features.columns:
+        features['institutional_confidence'] = (
+            features['qib_subscription_x'].fillna(0) /
+            (features['hni_subscription_x'].fillna(0) + features['retail_subscription_x'].fillna(0)).replace(0, np.nan)
+        ).round(4)
+
+    # 4. VIX-normalized Return (risk-adjusted momentum)
+    if 'nifty50_30d_return' in features.columns and 'india_vix_level' in features.columns:
+        features['vix_normalized_return'] = (
+            features['nifty50_30d_return'] / features['india_vix_level'].replace(0, np.nan)
+        ).round(4)
+
+    # 5. Price Elasticity Proxy
+    if 'total_subscription_x' in features.columns and 'issue_price' in features.columns:
+        features['price_elasticity_proxy'] = (
+            np.log1p(features['total_subscription_x'].clip(lower=0)) /
+            np.log1p(features['issue_price'].clip(lower=0)).replace(0, np.nan)
+        ).round(4)
+
+    # 6. Temporal Momentum (wave intensity)
+    if 'ipo_volume_7d' in features.columns and 'ipo_volume_30d' in features.columns:
+        features['temporal_momentum'] = (
+            features['ipo_volume_7d'] / features['ipo_volume_30d'].replace(0, np.nan)
+        ).round(4)
+
+    # 7. Macro-adjusted Sentiment
+    if 'nifty50_30d_return' in features.columns and 'macro_event_score' in features.columns:
+        features['macro_adjusted_sentiment'] = (
+            features['nifty50_30d_return'] * (1 - features['macro_event_score'].abs() / 5)
+        ).round(4)
+
+    # 8. Demand Concentration Index (Herfindahl-like)
+    if all(c in features.columns for c in ['qib_subscription_x', 'hni_subscription_x', 'retail_subscription_x']):
+        total = (features['qib_subscription_x'].fillna(0) +
+                 features['hni_subscription_x'].fillna(0) +
+                 features['retail_subscription_x'].fillna(0)).replace(0, np.nan)
+        features['demand_concentration'] = (
+            (features['qib_subscription_x'].fillna(0) / total) ** 2 +
+            (features['hni_subscription_x'].fillna(0) / total) ** 2 +
+            (features['retail_subscription_x'].fillna(0) / total) ** 2
+        ).round(4)
+
+    # 9. Size-Price Coefficient (valuation density)
+    if 'issue_size_cr' in features.columns and 'issue_price' in features.columns:
+        features['size_price_coefficient'] = (
+            np.log1p(features['issue_size_cr'].clip(lower=0)) /
+            np.log1p(features['issue_price'].clip(lower=0)).replace(0, np.nan)
+        ).round(4)
+
+    # 10. Oversubscription Momentum (log-ratio of QIB to total)
+    if 'qib_subscription_x' in features.columns and 'total_subscription_x' in features.columns:
+        features['qib_dominance_ratio'] = (
+            np.log1p(features['qib_subscription_x'].clip(lower=0)) /
+            np.log1p(features['total_subscription_x'].clip(lower=0)).replace(0, np.nan)
+        ).round(4)
+
+    logger.info(f"Added dimensionless features")
+    return features
+
+
 def build_all_features(master_df):
     """Build the complete feature matrix."""
     logger.info(f"Building feature matrix from {len(master_df)} rows...")
@@ -347,6 +428,9 @@ def build_all_features(master_df):
 
     df = build_peer_comparison_features(df)
     logger.info("  ✓ Peer comparison features")
+
+    df = build_dimensionless_features(df)
+    logger.info("  ✓ Dimensionless/normalized features")
 
     # Define target variable
     if 'listing_gain_pct' in df.columns:

@@ -24,7 +24,7 @@ from src.auction.simulator import compare_auctions, backtest_auctions
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
 logger = logging.getLogger(__name__)
 
-app = Flask(__name__, static_folder='frontend/build', static_url_path='/')
+app = Flask(__name__, static_folder='frontend/dist', static_url_path='/')
 CORS(app)
 
 # Initialize predictor
@@ -147,6 +147,14 @@ def get_historical_data():
     sector = request.args.get('sector')
     if sector and 'sector' in df.columns:
         df = df[df['sector'].str.contains(sector, case=False, na=False)]
+
+    # Full-text search across company name and sector
+    search = request.args.get('search', '').strip()
+    if search and len(search) > 0:
+        mask = df['company_name'].str.contains(search, case=False, na=False)
+        if 'sector' in df.columns:
+            mask = mask | df['sector'].str.contains(search, case=False, na=False)
+        df = df[mask]
 
     total = len(df)
     data_page = df.iloc[start:end]
